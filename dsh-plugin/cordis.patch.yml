@@ -1,0 +1,14 @@
+- insert:
+    - id: mcp-thesisloom
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: thesisloom
+        transport: stdio
+        command: !!js process.execPath
+        args:
+          - !!js process.getBuiltinModule('node:path').join(process.getBuiltinModule('node:path').dirname(process.getBuiltinModule('node:module').createRequire(baseUrl).resolve('thesisloom-dsh-plugin/package.json')), 'mcp-launcher.mjs')
+        env:
+          ELECTRON_RUN_AS_NODE: '1'
+        toolLoading: on-demand
+        failOnStartupError: false
+        startupTimeoutMs: 30000

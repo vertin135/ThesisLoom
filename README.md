@@ -44,7 +44,7 @@ thesisloom format --template 学校模板.docx --draft 论文稿.docx
 
 输出默认写到论文稿旁边的 `<论文稿>-排版.docx`，**不会覆盖原稿或模板**。
 
-## 三种使用方式
+## 四种使用方式
 
 ### 1. 命令行
 
@@ -115,6 +115,21 @@ thesisloom mcp
 
 提供 5 个工具：`inspect_thesis_template`、`inspect_thesis_draft`、`format_thesis_file`、`format_references`、`verify_thesis_docx`。全部通过 stdio 上的 JSON-RPC 2.0 通信，不含任何外部网络请求。
 
+### 4. DeepSeek Harness（DSH）插件
+
+仓库内 `dsh-plugin/` 是一个完整的 DSH bundle：通过 `@deepseek-ai/dsh-mcp-client` 以 stdio 方式启动本机 ThesisLoom MCP 服务，工具名为 `mcp__thesisloom__*`，并附带技能说明 `skills/thesisloom/SKILL.md`。
+
+安装（先克隆本仓库，再选 `dsh-plugin` 目录）：
+
+```bash
+git clone https://github.com/vertin135/ThesisLoom.git
+dsh plugin --profile web add ./ThesisLoom/dsh-plugin
+```
+
+也可以在 DSH 界面打开 **Plugins → Add plugin**，直接选择本地 `dsh-plugin` 文件夹。安装后对模型说“把论文按学校模板排版”即可，模型会调用 `mcp__thesisloom__*` 工具完成排版并给出输出路径与人工确认清单。
+
+插件使用本机 Python 运行（DSH 自带的主运行时已包含 `python-docx` 与 `lxml`），所有文件只在本机解析与生成；无需额外账号、付费或网络访问。也可把 `skills/thesisloom/` 复制到 `~/.dsh/skills/thesisloom/` 以在任意项目中启用技能。
+
 ## 打开输出文件时
 
 目录页码、页眉章标题和题注编号都是 Word 域：
@@ -175,6 +190,15 @@ thesisloom/
   cli.py          # 命令行
   web.py + static/index.html  # 本机浏览器界面
   mcp.py          # MCP stdio 服务
+dsh-plugin/       # DeepSeek Harness bundle（MCP + 技能 + 图标 + 中英文元数据）
+  cordis.patch.yml
+  mcp-launcher.mjs
+  python/thesisloom/          # 随插件打包的 Python 源码副本
+  skills/thesisloom/SKILL.md
+.dsh/skills/thesisloom/SKILL.md  # 在本仓库中自动发现的 DSH 技能
+scripts/
+  build_wheel.py  # 标准库打包 wheel 与源码包
+  sync_dsh_plugin.py  # 同步源码到 DSH 插件包
 tests/            # 14 项自动化测试
 examples/         # 内置模板、示例论文稿与排版结果
 ```

@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ThesisLoom · 开源免费论文排版</title>
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--ink:#1f2933;--muted:#62707a;--line:#dfe3e6;--accent:#b6452c;--accent-soft:#fbeae5;--ok:#2d6a4f;--warn:#9a6700;--radius:14px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 "Segoe UI","Microsoft YaHei",system-ui,sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 20px 60px}
+header{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+h1{margin:0;font-size:28px;letter-spacing:.02em}
+h1 span{color:var(--accent)}
+.subtitle{margin:6px 0 0;color:var(--muted)}
+.badges{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.badge{background:var(--accent-soft);color:var(--accent);border:1px solid #f0cfc5;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:600}
+.badge.gray{background:#eef1f3;color:var(--muted);border-color:var(--line)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;margin-bottom:18px;box-shadow:0 1px 2px rgba(20,30,40,.03)}
+.card h2{margin:0 0 14px;font-size:18px;display:flex;align-items:center;gap:10px}
+.step{display:inline-flex;width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.drop{border:2px dashed #cdd5da;border-radius:12px;padding:18px;background:#fafbfc;transition:.15s;cursor:pointer}
+.drop:hover,.drop.drag{border-color:var(--accent);background:var(--accent-soft)}
+.drop strong{display:block;margin-bottom:4px}
+.drop small{color:var(--muted);display:block;word-break:break-all}
+.drop input{display:none}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px 16px}
+label{display:block;font-size:13px;color:var(--muted);margin-bottom:4px}
+select,input[type=text],textarea{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font:inherit}
+textarea{min-height:180px;font-family:ui-monospace,Consolas,monospace;font-size:13px}
+.check{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink);margin-top:8px}
+.check input{width:auto}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+button{background:var(--accent);color:#fff;border:0;border-radius:9px;padding:10px 18px;font:inherit;font-weight:600;cursor:pointer}
+button:hover{filter:brightness(.94)}
+button.secondary{background:#eef1f3;color:var(--ink)}
+button:disabled{opacity:.55;cursor:not-allowed}
+button.link{background:none;color:var(--accent);padding:4px 6px;text-decoration:underline}
+.status{padding:10px 14px;border-radius:9px;margin-top:14px;font-size:14px;white-space:pre-wrap}
+.status.ok{background:#e9f5ee;color:var(--ok);border:1px solid #c7e4d3}
+.status.err{background:#fdecea;color:#a4262c;border:1px solid #f5c6cb}
+.status.info{background:#eef4f8;color:#274c63;border:1px solid #d3e5ef}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.stat{background:#f6f8f9;border:1px solid var(--line);border-radius:9px;padding:6px 12px;font-size:13px}
+.stat b{color:var(--accent);font-size:15px}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;background:#fafbfc}
+.scroll{max-height:340px;overflow:auto;border:1px solid var(--line);border-radius:9px}
+.pill{display:inline-block;padding:1px 7px;border-radius:999px;font-size:11px;background:#eef1f3;color:var(--muted)}
+.pill.h{background:#e6f0fc;color:#1d4e89}
+.pill.c{background:#fbeae5;color:var(--accent)}
+.pill.r{background:#fef3c7;color:#8a5a00}
+.icon{font-family:ui-monospace,monospace}
+details{margin-top:10px}
+summary{cursor:pointer;color:var(--muted);font-size:13px}
+.tabs{display:flex;gap:8px;margin-bottom:18px}
+.tabs button{background:#eef1f3;color:var(--muted)}
+.tabs button.active{background:var(--accent);color:#fff}
+.hide{display:none}
+footer{color:var(--muted);font-size:12px;text-align:center;margin-top:30px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div>
+    <h1>Thesis<span>Loom</span></h1>
+    <p class="subtitle">开源免费 · 本地处理 · 把论文稿套进学校 Word 模板</p>
+  </div>
+  <div class="badges">
+    <span class="badge">MIT License</span>
+    <span class="badge gray">无付费墙 / 无账号 / 无遥测</span>
+    <span class="badge gray">仅支持 .docx</span>
+  </div>
+</header>
+
+<div class="tabs">
+  <button id="tab-main" class="active" type="button">论文排版</button>
+  <button id="tab-refs" type="button">参考文献整理</button>
+</div>
+
+<section id="view-main">
+  <div class="card">
+    <h2><span class="step">1</span>选择文件</h2>
+    <div class="grid">
+      <div id="drop-template" class="drop">
+        <strong>学校 Word 模板（可选）</strong>
+        <small id="template-name">未选择时使用内置通用模板（.docx / .dotx）</small>
+        <input type="file" id="file-template" accept=".docx,.dotx">
+      </div>
+      <div id="drop-draft" class="drop">
+        <strong>论文稿 .docx</strong>
+        <small id="draft-name">点击选择或拖放文件；原稿不会被改动</small>
+        <input type="file" id="file-draft" accept=".docx">
+      </div>
+    </div>
+    <div class="row">
+      <button type="button" id="btn-sample">下载示例模板与论文稿</button>
+      <span id="sample-links"></span>
+    </div>
+    <div id="msg-files"></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="step">2</span>排版选项</h2>
+    <div class="fields">
+      <div><label>GB/T 7714 版本</label><select id="opt-edition"><option value="2015">2015 版</option><option value="2025" selected>2025 版</option></select></div>
+      <div><label>题注编号</label><select id="opt-caption-numbering"><option value="chapter">按章编号（图 2-1）</option><option value="continuous">全文连续（图 3）</option></select></div>
+      <div><label>题注分隔符</label><select id="opt-caption-separator"><option value="-">连字符 -</option><option value=".">点号 .</option></select></div>
+      <div><label>每章起始页</label><select id="opt-chapter-start"><option value="nextPage">另起一页</option><option value="oddPage">奇数页起（双面打印）</option></select></div>
+      <div><label>页眉内容</label><select id="opt-header"><option value="chapter">奇偶页不同 + 章标题</option><option value="template">沿用模板页眉</option></select></div>
+      <div><label>章标题显示在</label><select id="opt-chapter-header-on"><option value="odd">奇数页</option><option value="even">偶数页</option></select></div>
+      <div><label>目录级数</label><select id="opt-toc-levels"><option value="1">1 级</option><option value="2">2 级</option><option value="3" selected>3 级</option></select></div>
+      <div><label>自定义页眉文字</label><input type="text" id="opt-header-text" placeholder="留空则用模板页眉"></div>
+    </div>
+    <div class="fields" style="margin-top:12px">
+      <div><label>排版模块（可多选）</label><select id="opt-modules" multiple size="4" style="height:auto">
+        <option value="headings" selected>headings · 标题</option>
+        <option value="body" selected>body · 正文</option>
+        <option value="captions" selected>captions · 图表题注</option>
+        <option value="references" selected>references · 参考文献</option>
+      </select></div>
+      <div>
+        <label>辅助选项</label>
+        <label class="check"><input type="checkbox" id="opt-toc" checked> 生成目录域（TOC / PAGEREF）</label>
+        <label class="check"><input type="checkbox" id="opt-word-fields"> 用本机 Word 刷新目录页码（Windows）</label>
+        <label class="check"><input type="checkbox" id="opt-access-date"> 网络文献使用今天作为引用日期</label>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="step">3</span>识别结构并确认</h2>
+    <div class="row" style="margin-top:0">
+      <button type="button" id="btn-inspect" class="secondary">识别结构</button>
+      <span style="color:var(--muted);font-size:13px">对没有编号、又不确定的短段落，可在此手动指定级别</span>
+    </div>
+    <div id="msg-inspect"></div>
+    <div id="inspect-result" class="hide">
+      <div class="stats" id="inspect-stats"></div>
+      <div id="inspect-warnings"></div>
+      <details open><summary>识别出的标题、题注、目录与参考文献（可修改角色）</summary>
+        <div class="scroll"><table id="tbl-structure"><thead><tr><th>编号</th><th>角色</th><th>段落文字</th></tr></thead><tbody></tbody></table></div>
+      </details>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="step">4</span>生成排版结果</h2>
+    <div class="row" style="margin-top:0">
+      <button type="button" id="btn-format">照模板排我的论文并下载 .docx</button>
+    </div>
+    <div id="msg-format"></div>
+    <div id="format-result" class="hide">
+      <div class="stats" id="format-stats"></div>
+      <div id="format-download"></div>
+      <div id="format-warnings"></div>
+      <details><summary>回读校验明细</summary><div id="format-verify"></div></details>
+    </div>
+  </div>
+</section>
+
+<section id="view-refs" class="hide">
+  <div class="card">
+    <h2>参考文献按 GB/T 7714 规范化</h2>
+    <p style="color:var(--muted);margin-top:0">每行一条参考文献；无法可靠拆分的条目保留原文并说明原因。</p>
+    <div class="fields">
+      <div><label>版本</label><select id="refs-edition"><option value="2025">GB/T 7714—2025</option><option value="2015">GB/T 7714—2015</option></select></div>
+    </div>
+    <div style="margin-top:12px"><label>原始参考文献</label><textarea id="refs-input" placeholder="[1] LeCun Y, Bottou L, Bengio Y, et al. Gradient-based learning applied to document recognition[J]. Proceedings of the IEEE, 1998, 86(11): 2278-2324."></textarea></div>
+    <div class="row"><button type="button" id="btn-refs">整理参考文献</button></div>
+    <div id="msg-refs"></div>
+    <div id="refs-output" class="hide" style="margin-top:14px">
+      <label>整理结果</label><textarea id="refs-result" readonly></textarea>
+      <div id="refs-summary"></div>
+    </div>
+  </div>
+</section>
+
+<footer>ThesisLoom 0.1.0 · MIT · 文件只在本机解析与生成，不做任何上传或统计</footer>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+let templateData = null, draftData = null, draftName = '', currentStructure = [], overrides = {};
+
+function setMsg(id, text, kind) {
+  const el = $(id);
+  if (!text) { el.innerHTML = ''; return; }
+  el.innerHTML = '<div class="status ' + (kind || 'info') + '"></div>';
+  el.firstChild.textContent = text;
+}
+function escapeHtml(s) { return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function readFile(file) {
+  return new Promise((resolve, reject) => {
+    const r = new FileReader();
+    r.onload = () => resolve(String(r.result).split(',')[1]);
+    r.onerror = () => reject(new Error('读取文件失败：' + file.name));
+    r.readAsDataURL(file);
+  });
+}
+async function bindDrop(dropId, inputId, labelId, onFile) {
+  const drop = $(dropId), input = $(inputId);
+  drop.addEventListener('click', () => input.click());
+  drop.addEventListener('dragover', e => { e.preventDefault(); drop.classList.add('drag'); });
+  drop.addEventListener('dragleave', () => drop.classList.remove('drag'));
+  drop.addEventListener('drop', e => { e.preventDefault(); drop.classList.remove('drag'); if (e.dataTransfer.files[0]) handle(e.dataTransfer.files[0]); });
+  input.addEventListener('change', () => { if (input.files[0]) handle(input.files[0]); });
+  async function handle(file) {
+    $(labelId).textContent = file.name + ' (' + Math.round(file.size / 1024) + ' KB)';
+    try { await onFile(file); setMsg('msg-files', '', ''); }
+    catch (err) { setMsg('msg-files', err.message, 'err'); }
+  }
+}
+bindDrop('drop-template', 'file-template', 'template-name', async f => {
+  if (!/\.(docx|dotx)$/i.test(f.name)) throw new Error('模板只支持 .docx / .dotx');
+  templateData = await readFile(f);
+});
+bindDrop('drop-draft', 'file-draft', 'draft-name', async f => {
+  if (!/\.docx$/i.test(f.name)) throw new Error('论文稿只支持 .docx；.doc / .wps 请先在 Word 中另存为 .docx');
+  draftData = await readFile(f);
+  draftName = f.name;
+  $('inspect-result').classList.add('hide');
+  $('format-result').classList.add('hide');
+  overrides = {};
+});
+
+function options() {
+  const selected = Array.from($('opt-modules').selectedOptions).map(o => o.value);
+  const today = new Date().toISOString().slice(0, 10);
+  return {
+    edition: $('opt-edition').value,
+    caption_numbering: $('opt-caption-numbering').value,
+    caption_separator: $('opt-caption-separator').value,
+    chapter_start: $('opt-chapter-start').value,
+    header: $('opt-header').value,
+    chapter_header_on: $('opt-chapter-header-on').value,
+    toc_levels: Number($('opt-toc-levels').value),
+    header_text: $('opt-header-text').value.trim() || null,
+    toc: $('opt-toc').checked,
+    modules: selected.length ? selected : ['headings', 'body', 'captions', 'references'],
+    word_fields: $('opt-word-fields').checked,
+    access_date: $('opt-access-date').checked ? today : null,
+  };
+}
+async function post(url, body) {
+  const resp = await fetch(url, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)});
+  const data = await resp.json();
+  if (!resp.ok || data.ok === false) throw new Error(data.message || '请求失败');
+  return data;
+}
+
+$('btn-sample').onclick = async () => {
+  try {
+    const data = await post('/api/sample', {});
+    $('sample-links').innerHTML =
+      '<a class="link" href="' + data.template_url + '">下载内置模板</a> ' +
+      '<a class="link" href="' + data.draft_url + '">下载示例论文稿</a>';
+  } catch (e) { setMsg('msg-files', e.message, 'err'); }
+};
+$('btn-inspect').onclick = async () => {
+  if (!draftData) return setMsg('msg-inspect', '请先选择论文稿 .docx', 'err');
+  $('btn-inspect').disabled = true;
+  setMsg('msg-inspect', '正在识别结构与模板样式…', 'info');
+  try {
+    const data = await post('/api/inspect', {draft: draftData, template: templateData, toc_levels: options().toc_levels, roles: overrides});
+    currentStructure = data.paragraphs;
+    $('inspect-stats').innerHTML = Object.entries(data.summary).map(([k, v]) => '<span class="stat">' + k + ' <b>' + v + '</b></span>').join('');
+    $('inspect-warnings').innerHTML = data.warnings.map(w => '<div class="status info">' + escapeHtml(w.message) + '</div>').join('');
+    const tbody = $('tbl-structure').querySelector('tbody');
+    const roles = [
+      ['', '保持规则判断'], ['h1', '一级标题'], ['h2', '二级标题'], ['h3', '三级标题'], ['h4', '四级标题'],
+      ['front_heading', '前置标题（摘要等）'], ['references_heading', '参考文献标题'], ['back_heading', '致谢等'],
+      ['caption', '图表题注'], ['body', '正文'], ['cover', '封面'],
+    ];
+    tbody.innerHTML = data.paragraphs.filter(p => p.role !== 'body' && p.role !== 'cover' && p.role !== 'empty').map(p => {
+      const cls = p.role.startsWith('h') ? 'h' : p.role === 'caption' ? 'c' : p.role === 'reference' ? 'r' : '';
+      const selected = overrides[p.id] || '';
+      return '<tr><td class="icon">' + p.id + '</td><td><span class="pill ' + cls + '">' + escapeHtml(p.role) + '</span>' +
+        ' <select data-id="' + p.id + '" class="role-sel">' + roles.map(([v, t]) =>
+          '<option value="' + v + '"' + (selected === v ? ' selected' : '') + '>' + t + '</option>').join('') +
+        '</select></td><td>' + escapeHtml(p.text.slice(0, 120)) + '</td></tr>';
+    }).join('');
+    tbody.querySelectorAll('.role-sel').forEach(sel => sel.onchange = () => {
+      if (sel.value) overrides[sel.dataset.id] = sel.value; else delete overrides[sel.dataset.id];
+    });
+    $('inspect-result').classList.remove('hide');
+    setMsg('msg-inspect', '识别完成。可在表格中修改个别段落的角色，然后直接排版。', 'ok');
+  } catch (e) { setMsg('msg-inspect', e.message, 'err'); }
+  finally { $('btn-inspect').disabled = false; }
+};
+$('btn-format').onclick = async () => {
+  if (!draftData) return setMsg('msg-format', '请先选择论文稿 .docx', 'err');
+  $('btn-format').disabled = true;
+  setMsg('msg-format', '正在排版并回读校验…', 'info');
+  try {
+    const data = await post('/api/format', {draft: draftData, draft_name: draftName, template: templateData, options: options(), roles: overrides});
+    if (!data.success) throw new Error(data.message + '；校验详情见下方');
+    $('format-stats').innerHTML = Object.entries(data.summary).map(([k, v]) => '<span class="stat">' + k + ' <b>' + v + '</b></span>').join('');
+    $('format-download').innerHTML = '<div class="status ok"><a class="link" style="font-size:16px" href="' + data.download_url + '">下载排好的 Word 文件（' + escapeHtml(draftName.replace(/\.docx$/i, '')) + '-排版.docx）</a></div>';
+    $('format-warnings').innerHTML = data.warnings.map(w => '<div class="status info">' + escapeHtml(w.message) + '</div>').join('');
+    $('format-verify').innerHTML = '<table><thead><tr><th>校验项</th><th>结果</th><th>说明</th></tr></thead><tbody>' +
+      data.verification.checks.map(c => '<tr><td>' + c.name + '</td><td>' + (c.passed ? '通过' : '失败') + '</td><td>' + escapeHtml(c.detail) + '</td></tr>').join('') + '</tbody></table>';
+    $('format-result').classList.remove('hide');
+    setMsg('msg-format', data.message, 'ok');
+  } catch (e) { setMsg('msg-format', e.message, 'err'); }
+  finally { $('btn-format').disabled = false; }
+};
+$('btn-refs').onclick = async () => {
+  try {
+    const data = await post('/api/refs', {text: $('refs-input').value, edition: $('refs-edition').value});
+    $('refs-result').value = data.output;
+    const r = data.result;
+    $('refs-summary').innerHTML = '<div class="status ok">共 ' + r.count + ' 条，规范化 ' + r.formatted + ' 条，保留原文 ' + r.unchanged + ' 条。</div>' +
+      r.items.filter(i => i.status !== 'formatted').map(i => '<div class="status info">[' + i.label + '] ' + escapeHtml(i.reason) + '</div>').join('');
+    $('refs-output').classList.remove('hide');
+    setMsg('msg-refs', '', '');
+  } catch (e) { setMsg('msg-refs', e.message, 'err'); }
+};
+$('tab-main').onclick = () => { $('tab-main').classList.add('active'); $('tab-refs').classList.remove('active'); $('view-main').classList.remove('hide'); $('view-refs').classList.add('hide'); };
+$('tab-refs').onclick = () => { $('tab-refs').classList.add('active'); $('tab-main').classList.remove('active'); $('view-refs').classList.remove('hide'); $('view-main').classList.add('hide'); };
+</script>
+</body>
+</html>

@@ -178,3 +178,7 @@ def serve_stdio() -> int:
             sys.stdout.write(json.dumps(response, ensure_ascii=False, default=str) + "\n")
             sys.stdout.flush()
     return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(serve_stdio())

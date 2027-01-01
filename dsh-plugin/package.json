@@ -1,0 +1,29 @@
+{
+  "name": "thesisloom-dsh-plugin",
+  "version": "0.1.1",
+  "description": "ThesisLoom for DeepSeek Harness: local thesis formatting against a school Word template via MCP tools.",
+  "license": "MIT",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "dsh": "^0.4.0-rc.2"
+  },
+  "exports": {
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "cordis.patch.yml",
+    "mcp-launcher.mjs",
+    "python/thesisloom",
+    "locale/*.json",
+    "icon.svg",
+    "README.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

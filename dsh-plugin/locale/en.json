@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "ThesisLoom",
+    "description": "Formats a Word thesis draft against a school template using MCP tools: styles, chapter sections, page numbers, odd/even headers, TOC and caption fields, and GB/T 7714 references. Fully local, MIT licensed, no payment or telemetry."
+  }
+}

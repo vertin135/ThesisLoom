@@ -12,3 +12,9 @@
 - 接口：Python API、CLI、本机浏览器界面、MCP stdio 服务
 - 可选 `--word-fields`：Windows 上用本机 Word 刷新目录页码与域
 - 14 项自动化测试；真实华南理工大学模板与 Word PDF 导出验证通过
+
+## 0.1.1 — 2027-01-01
+
+- 新增 DeepSeek Harness 插件包 `dsh-plugin/`：stdio MCP 连接、技能文档、中英文元数据与图标，支持 `dsh plugin --profile web add ./dsh-plugin` 安装
+- 仓库改名为 `ThesisLoom`
+- 修复 `python -m thesisloom.mcp` 直接启动入口
