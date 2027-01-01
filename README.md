@@ -10,12 +10,6 @@
 >
 > 仓库地址：<https://github.com/vertin135/ThesisLoom>
 
-## Star 趋势
-
-![GitHub Star 趋势](docs/stars.svg)
-
-[查看交互式 Star History](https://star-history.com/#vertin135/ThesisLoom&Date) · 图表由 [scripts/update_stars.py](scripts/update_stars.py) 从 GitHub API 生成，并通过 `.github/workflows/stars.yml` 每日及有人 star 时自动更新；也可手动运行 `python scripts/update_stars.py` 刷新。
-
 ## 缘起：与 ThesisFit 的关系
 
 本项目是对 [ThesisFit 仓库](https://github.com/gifts1912/thesis-format-word-template-thesisfit) 的独立分析与重新实现。上游仓库只公开插件清单、技能说明和文档，其 `LICENSE.md` 仅授权这些文件且附加了第三方服务条款；真正的排版引擎以约 2 MB 的压缩单文件发布在 npm 包中，并包含按篇收费、付款拦截、账号和使用统计。因此 ThesisLoom **没有复制、解包或修改上游任何受限代码或文档**，而是从零实现一套可审计、可复用、可自由分发的开源排版引擎。
@@ -221,9 +215,16 @@ packages/harness/ # DeepSeek Harness bundle（MCP + 技能 + 图标 + 中英文�
 scripts/
   build_wheel.py  # 标准库打包 wheel 与源码包
   sync_dsh_plugin.py  # 同步源码到 DSH 插件包
+  update_stars.py  # 从 GitHub API 生成 Star 趋势图
 tests/            # 14 项自动化测试
 ```
 
 ## 许可证
 
 [MIT](LICENSE) — 可自由使用、修改、分发、商用，无需付费或授权。
+
+## Star 趋势
+
+![GitHub Star 趋势](docs/stars.svg)
+
+[查看交互式 Star History](https://star-history.com/#vertin135/ThesisLoom&Date) · 图表由 [scripts/update_stars.py](scripts/update_stars.py) 从 GitHub API 生成，并通过 `.github/workflows/stars.yml` 每日及有人 star 时自动更新；也可手动运行 `python scripts/update_stars.py` 刷新。
