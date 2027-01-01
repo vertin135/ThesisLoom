@@ -22,3 +22,4 @@
 ## 0.1.2 — 2027-01-01
 
 - 将 DSH 插件包迁移到 `packages/harness/`，删除 `examples/` 目录（示例由 `thesisloom sample` 按需生成）
+- 新增由 GitHub API 驱动的 Star 趋势图（`docs/stars.svg`）、生成脚本与自动更新 workflow

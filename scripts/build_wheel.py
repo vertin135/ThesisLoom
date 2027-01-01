@@ -76,7 +76,7 @@ def build_sdist() -> Path:
             path = ROOT / name
             if path.exists():
                 z.write(path, f"{NAME}-{VERSION}/{name}")
-        for folder in ("thesisloom", "tests", "scripts", "packages"):
+        for folder in ("thesisloom", "tests", "scripts", "packages", "docs"):
             for path in sorted((ROOT / folder).rglob("*")):
                 if not path.is_file() or "__pycache__" in path.parts:
                     continue
