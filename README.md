@@ -1,8 +1,14 @@
 # ThesisLoom · 开源免费的本地论文排版工具
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](pyproject.toml)
+[![Version 0.1.1](https://img.shields.io/badge/version-0.1.1-orange.svg)](CHANGELOG.md)
+
 把论文稿（`.docx`）套进学校 Word 模板：自动识别各级标题、正文、图表题注与参考文献，套用模板样式与页面设置，按章分节、设置奇偶页页眉与分节页码，写入 Word 目录域与题注编号域，并按 GB/T 7714—2015 / 2025 整理参考文献。全程在本机完成，不上传论文内容。
 
 > **完全免费、无付费墙、无账号、无遥测、无推荐卡片**，采用标准 [MIT 许可证](LICENSE)。
+>
+> 仓库地址：<https://github.com/vertin135/ThesisLoom>
 
 ## 缘起：与 ThesisFit 的关系
 
@@ -30,7 +36,7 @@
 要求：Python ≥ 3.10，依赖 `python-docx` 与 `lxml`（均为宽松开源许可）。
 
 ```bash
-cd thesisloom
+cd ThesisLoom
 pip install -e .
 
 # 生成内置通用模板与示例论文稿（可选）
@@ -43,6 +49,8 @@ thesisloom format --template 学校模板.docx --draft 论文稿.docx
 不安装也可以直接运行：`python -m thesisloom format --template 学校模板.docx --draft 论文稿.docx`。
 
 输出默认写到论文稿旁边的 `<论文稿>-排版.docx`，**不会覆盖原稿或模板**。
+
+可直接查看已生成的示例：[内置通用模板](examples/template-generic.docx)、[示例论文稿](examples/sample-thesis.docx)、[排版结果](examples/sample-output.docx)、[套用华南理工大学模板的结果](examples/real-template-output.docx)。
 
 ## 四种使用方式
 
@@ -82,7 +90,7 @@ thesisloom verify --file 论文稿-排版.docx
 | `--no-toc` / `--toc-levels` | 关闭目录 / `1-3` | 开启 / `3` |
 | `--modules` | `headings,body,captions,references` 的任意组合 | 全部 |
 | `--cover` | `draft`（保留稿件封面） | `draft` |
-| `--citations` | `keep` / `superscript` | `keep` |
+| `--citations` | `keep`（`superscript` 尚未实现，见“局限”） | `keep` |
 | `--access-date` | `YYYY-MM-DD` | 当天 |
 | `--word-fields` | 用本机 Word 刷新目录页码与域（仅 Windows） | 关闭 |
 
@@ -130,6 +138,8 @@ dsh plugin --profile web add ./ThesisLoom/dsh-plugin
 
 插件使用本机 Python 运行（DSH 自带的主运行时已包含 `python-docx` 与 `lxml`），所有文件只在本机解析与生成；无需额外账号、付费或网络访问。也可把 `skills/thesisloom/` 复制到 `~/.dsh/skills/thesisloom/` 以在任意项目中启用技能。
 
+安装后可用的 5 个工具：`mcp__thesisloom__inspect_thesis_template`、`mcp__thesisloom__inspect_thesis_draft`、`mcp__thesisloom__format_thesis_file`、`mcp__thesisloom__format_references`、`mcp__thesisloom__verify_thesis_docx`。该 bundle 按当前 DSH 版本 `0.4.0-rc.2` 声明兼容范围 `^0.4.0-rc.2`；已在本地验证 MCP stdio 启动与工具列表，尚未在真实 DSH profile 中做激活验证。
+
 ## 打开输出文件时
 
 目录页码、页眉章标题和题注编号都是 Word 域：
@@ -140,7 +150,7 @@ dsh plugin --profile web add ./ThesisLoom/dsh-plugin
 
 ## 校验与可靠性
 
-每次排版都会生成一个临时文件并回读校验，包含 15 项检查：ZIP 完整性、所有 XML 部件可解析、必需部件齐全、关系目标存在、内容类型一致、样式引用完整、编号引用完整、书签 ID/名称唯一、域起止成对、分节存在、目录条目、段落文字前后一致、表格文字前后一致、`python-docx` 可重新打开。任何一项失败都不写出最终文件。
+每次排版都会生成一个临时文件并回读校验，包含 16 项检查：ZIP 完整性、所有 XML 部件可解析、必需部件齐全、关系目标存在、内容类型一致、样式引用完整、编号引用完整、书签 ID/名称唯一、域起止成对、分节存在、目录条目、段落文字前后一致、表格文字前后一致、`python-docx` 可重新打开。任何一项失败都不写出最终文件。
 
 ## 局限
 
@@ -150,6 +160,7 @@ dsh plugin --profile web add ./ThesisLoom/dsh-plugin
 - 正文里手写的“如图2-1所示”不会自动改成交叉引用，只列入提醒清单。
 - 参考文献仅支持顺序编码制；学校若有自定义变体（如中文条目全角标点）请对照校规复核。
 - 模板封面不自动复用（`--cover template` 未实现）：如需用学校封面，请把模板封面连同字段复制到论文稿开头，再按 `--cover draft` 排版。
+- `--citations superscript` 尚未实现：正文中的 `[1]` 等引用编号保持原样，不会自动改为上标。
 - 页眉章标题使用 `STYLEREF 1` 域：在 Microsoft Word 与 WPS 中表现正常；LibreOffice 对该数字简写支持有限，建议用 Word/WPS 更新域。
 - 结果仅供参考，提交前请对照学校格式要求复核。
 
@@ -161,13 +172,20 @@ dsh plugin --profile web add ./ThesisLoom/dsh-plugin
 | 费用 | 检查免费，导出/下载按篇收费（¥9.9 / $2.99） | 全部功能免费 |
 | 账号/遥测 | 有登录、付款同步、匿名用量统计与推荐卡片 | 无账号、无统计、无推荐 |
 | 源码形态 | npm 2 MB 压缩单文件 | 模块化 Python 源码，可审计 |
-| 运行方式 | Node CLI / MCP / 本机页面 / DSH 插件 | Python CLI / MCP / 本机页面 |
+| 运行方式 | Node CLI / MCP / 本机页面 / DSH 插件 | Python CLI / MCP / 本机页面 / DSH 插件 |
 | 使用场景 | 规则排版 + 不确定段落交模型确认 | 规则排版 + 人工确认清单（不调用模型） |
 
 ## 开发
 
 ```bash
 python -m unittest discover -s tests -v
+```
+
+打包（无需 setuptools，仅用标准库）：
+
+```bash
+python scripts/build_wheel.py
+python scripts/sync_dsh_plugin.py   # 核心源码变更后同步到 DSH 插件包
 ```
 
 目录结构：
