@@ -1,6 +1,6 @@
 {
   "name": "thesisloom-dsh-plugin",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "ThesisLoom for DeepSeek Harness: local thesis formatting against a school Word template via MCP tools.",
   "license": "MIT",
   "type": "module",

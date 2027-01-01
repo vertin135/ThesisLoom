@@ -11,7 +11,7 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "0.1.1"
+VERSION = "0.1.2"
 NAME = "thesisloom"
 
 
@@ -76,7 +76,7 @@ def build_sdist() -> Path:
             path = ROOT / name
             if path.exists():
                 z.write(path, f"{NAME}-{VERSION}/{name}")
-        for folder in ("thesisloom", "tests", "scripts", "examples"):
+        for folder in ("thesisloom", "tests", "scripts", "packages"):
             for path in sorted((ROOT / folder).rglob("*")):
                 if not path.is_file() or "__pycache__" in path.parts:
                     continue

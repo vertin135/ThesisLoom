@@ -18,3 +18,7 @@
 - 新增 DeepSeek Harness 插件包 `dsh-plugin/`：stdio MCP 连接、技能文档、中英文元数据与图标，支持 `dsh plugin --profile web add ./dsh-plugin` 安装
 - 仓库改名为 `ThesisLoom`
 - 修复 `python -m thesisloom.mcp` 直接启动入口
+
+## 0.1.2 — 2027-01-01
+
+- 将 DSH 插件包迁移到 `packages/harness/`，删除 `examples/` 目录（示例由 `thesisloom sample` 按需生成）

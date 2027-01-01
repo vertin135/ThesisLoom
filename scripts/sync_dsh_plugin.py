@@ -7,7 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "thesisloom"
-DST = ROOT / "dsh-plugin" / "python" / "thesisloom"
+DST = ROOT / "packages" / "harness" / "python" / "thesisloom"
 
 
 def main() -> None:

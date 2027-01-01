@@ -116,7 +116,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_verify.add_argument("--json", action="store_true")
 
     p_sample = sub.add_parser("sample", help="生成内置通用模板与示例论文稿")
-    p_sample.add_argument("--dir", default="examples")
+    p_sample.add_argument("--dir", default="sample")
     p_sample.add_argument("--json", action="store_true")
 
     p_serve = sub.add_parser("serve", help="启动本机浏览器界面")

@@ -68,4 +68,4 @@
 
 ## 6. 交付物
 
-见同目录 `README.md`、`LICENSE` 与 `tests/test_thesisloom.py`。所有功能在 `outputs/thesisloom` 下独立可运行，五种入口（CLI、浏览器界面、MCP、DSH 插件、Python API）共享同一套核心引擎。DSH 插件包为 `dsh-plugin/`，按当前运行版本 `0.4.0-rc.2` 声明 `engines.dsh: ^0.4.0-rc.2`，通过 `@deepseek-ai/dsh-mcp-client` 的 stdio 传输连接。
+见同目录 `README.md`、`LICENSE` 与 `tests/test_thesisloom.py`。所有功能在 `outputs/thesisloom` 下独立可运行，五种入口（CLI、浏览器界面、MCP、DSH 插件、Python API）共享同一套核心引擎。DSH 插件包为 `packages/harness/`，按当前运行版本 `0.4.0-rc.2` 声明 `engines.dsh: ^0.4.0-rc.2`，通过 `@deepseek-ai/dsh-mcp-client` 的 stdio 传输连接。

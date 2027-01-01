@@ -4,10 +4,10 @@ DeepSeek Harness bundle that connects the local ThesisLoom MCP server (`thesislo
 
 ## Install
 
-In DeepSeek Harness, open **Plugins → Add plugin** and select this `dsh-plugin` directory, or install from the [ThesisLoom repository](https://github.com/vertin135/ThesisLoom):
+In DeepSeek Harness, open **Plugins → Add plugin** and select this `packages/harness` directory, or install from the [ThesisLoom repository](https://github.com/vertin135/ThesisLoom):
 
 ```bash
-dsh plugin --profile web add ./ThesisLoom/dsh-plugin
+dsh plugin --profile web add ./ThesisLoom/packages/harness
 ```
 
 Requires Python 3.10+ with `python-docx` and `lxml` (DSH's bundled primary Python runtime already includes both). On Windows, Microsoft Word is optional and only used when `word_fields: true` is passed to refresh cached TOC page numbers.
