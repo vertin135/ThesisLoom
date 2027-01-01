@@ -2,6 +2,7 @@ name: Update star trend chart
 
 on:
   schedule:
+    # Every 24 hours at 03:17 UTC (11:17 Asia/Shanghai)
     - cron: '17 3 * * *'
   watch:
     types: [started, created]
@@ -9,6 +10,10 @@ on:
 
 permissions:
   contents: write
+
+concurrency:
+  group: star-trend-chart
+  cancel-in-progress: false
 
 jobs:
   stars:
