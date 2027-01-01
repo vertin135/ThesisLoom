@@ -226,5 +226,3 @@ tests/            # 14 项自动化测试
 ## Star 趋势
 
 ![GitHub Star 趋势](docs/stars.svg)
-
-[查看交互式 Star History](https://star-history.com/#vertin135/ThesisLoom&Date) · 图表由 [scripts/update_stars.py](scripts/update_stars.py) 从 GitHub API 生成，并通过 `.github/workflows/stars.yml` 每日及有人 star 时自动更新；也可手动运行 `python scripts/update_stars.py` 刷新。
