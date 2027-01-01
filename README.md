@@ -215,14 +215,9 @@ packages/harness/ # DeepSeek Harness bundle（MCP + 技能 + 图标 + 中英文�
 scripts/
   build_wheel.py  # 标准库打包 wheel 与源码包
   sync_dsh_plugin.py  # 同步源码到 DSH 插件包
-  update_stars.py  # 从 GitHub API 生成 Star 趋势图
 tests/            # 14 项自动化测试
 ```
 
 ## 许可证
 
 [MIT](LICENSE) — 可自由使用、修改、分发、商用，无需付费或授权。
-
-## Star 趋势
-
-![GitHub Star 趋势](docs/stars.svg)
